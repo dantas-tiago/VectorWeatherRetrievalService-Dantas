@@ -154,6 +154,11 @@ def search_weather():
             return jsonify({'error': 'query parameter required'}), 400
         
         query = data['query']
+        
+        # Validate query is not empty string
+        if not query or not query.strip():
+            return jsonify({'error': 'query cannot be empty'}), 400
+        
         top_k = data.get('top_k', 5)
         source_type = data.get('source_type')  # Optional filter
         
@@ -162,8 +167,9 @@ def search_weather():
         
         print(f"\nSearch query: '{query}' (top_k={top_k})")
         
-        # Embed the query
+        # Embed the query and convert to string for pgvector
         query_embedding = embedding_model.encode(query).tolist()
+        query_embedding_str = str(query_embedding)
         
         # Build SQL with optional source_type filter
         sql = """
@@ -182,7 +188,7 @@ def search_weather():
             JOIN weather_documents d ON d.id = e.document_id
         """
         
-        params = [query_embedding]
+        params = [query_embedding_str]
         
         if source_type:
             sql += " WHERE d.source_type = %s"
@@ -192,7 +198,7 @@ def search_weather():
             ORDER BY e.embedding <=> %s::vector
             LIMIT %s
         """
-        params.extend([query_embedding, top_k])
+        params.extend([query_embedding_str, top_k])
         
         # Execute search
         with get_connection() as conn:
