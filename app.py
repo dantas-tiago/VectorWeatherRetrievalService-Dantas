@@ -288,7 +288,7 @@ def upsert_documents(documents: list) -> int:
             doc['narrative_text'],
             doc.get('issued_at'),
             doc.get('effective_at'),
-            doc['payload'],
+            Json(doc['payload']),  # Json wrapper for native JSONB storage
             datetime.now()
         )
         for doc in documents

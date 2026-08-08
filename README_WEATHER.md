@@ -145,7 +145,7 @@ pip install -r requirements.txt
 ### Step 2: Initialize Database
 
 ```bash
-python lakebase.py
+python init_db.py
 ```
 
 This creates:

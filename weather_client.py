@@ -174,7 +174,7 @@ class WeatherClient:
                 'narrative_text': narrative_text,
                 'issued_at': self._parse_timestamp(props.get('sent')),
                 'effective_at': self._parse_timestamp(props.get('effective')),
-                'payload': json.dumps(props)
+                'payload': props  # Raw dict - Json() wrapper applied in app.py
             })
         
         return documents
