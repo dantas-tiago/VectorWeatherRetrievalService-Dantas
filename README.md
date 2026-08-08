@@ -2,7 +2,12 @@
 
 **Intelligent Weather Retrieval System powered by Databricks Lakebase & pgvector**
 
-A production-ready weather intelligence platform that combines real-time NWS (National Weather Service) data with semantic search capabilities using vector embeddings.
+![Python](https://img.shields.io/badge/python-3.12+-blue.svg)
+![PostgreSQL](https://img.shields.io/badge/postgresql-15+-blue.svg)
+![pgvector](https://img.shields.io/badge/pgvector-0.5.0+-green.svg)
+![License](https://img.shields.io/badge/license-Educational-orange.svg)
+
+A weather intelligence platform that combines real-time NWS (National Weather Service) data with semantic search capabilities using vector embeddings.
 
 ---
 

@@ -2,6 +2,10 @@
 
 **Unstructured Weather Data → Lakebase Vector Search → REST API**
 
+![NWS API](https://img.shields.io/badge/data_source-NWS_API-blue.svg)
+![Vector Embeddings](https://img.shields.io/badge/embeddings-MiniLM--L6--v2-green.svg)
+![pgvector](https://img.shields.io/badge/search-pgvector_HNSW-orange.svg)
+
 ## Overview
 
 This project implements an end-to-end Weather Intelligence system that:
