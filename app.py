@@ -297,6 +297,7 @@ def upsert_documents(documents: list) -> int:
     with get_connection() as conn:
         with conn.cursor() as cur:
             execute_values(cur, sql, values)
+            conn.commit()  # Critical: commit to persist the upsert
     
     return len(documents)
 

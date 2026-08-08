@@ -148,6 +148,7 @@ def insert_embeddings_batch(embeddings_data: List[tuple]):
                 formatted_data,
                 template='(%s, %s, %s, %s::vector, %s)'
             )
+            conn.commit()  # Critical: commit to persist embeddings
 
 
 def main():

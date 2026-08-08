@@ -151,6 +151,15 @@ from sentence_transformers import SentenceTransformer
 - **ML Model**: sentence-transformers (all-MiniLM-L6-v2)
 - **Data Source**: National Weather Service (NWS) API
 - **Language**: Python 3.12+
+- **Database Driver**: **psycopg2** (native Postgres driver)
+
+### ⚠️ Important: Database Write Strategy
+
+**This project intentionally uses `psycopg2` for all database writes**, including:
+- Weather document upserts (`POST /weather/sync`)
+- Embedding batch inserts (`scripts/ingest_weather_embeddings.py`)
+
+**Spark JDBC writes are NOT supported** against this Lakebase instance due to cohort constraints. All write operations use native Postgres protocol via `psycopg2` with explicit transaction management (`conn.commit()`).
 
 ---
 

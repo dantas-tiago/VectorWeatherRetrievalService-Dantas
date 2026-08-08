@@ -7,10 +7,10 @@
 - **Project ID**: `weather-intelligence-db`
 - **Branch**: `production`
 - **Endpoint**: `primary`
-- **Host**: `ep-soft-morning-d8p9qoqj.database.us-east-2.cloud.databricks.com`
+- **Host**: `<REDACTED - See .env file>`
 - **Database**: `databricks_postgres`
 - **User**: `weather_connection_postgress`
-- **Password**: `npg_Xuv0jyriVmc1`
+- **Password**: `<REDACTED - See .env file for credentials>`
 
 ### 2. Project Files
 - ✅ `app.py` - Flask REST API
