@@ -23,7 +23,13 @@ _KEY = os.environ.get("LAKEBASE_SECRET_KEY", "lakebase-url")
 
 
 def _lakebase_url() -> str:
-    """Fetch and decode the Lakebase connection URL from the Databricks secret scope."""
+    """Fetch Lakebase connection URL from .env first, then fall back to Databricks secret scope."""
+    # Try .env first (for local development and quickstart)
+    env_url = os.environ.get("LAKEBASE_CONNECTION_STRING")
+    if env_url:
+        return env_url
+    
+    # Fall back to Databricks secret scope (for production)
     secret = _w.secrets.get_secret(scope=_SCOPE, key=_KEY)
     return base64.b64decode(secret.value).decode("utf-8")
 

@@ -11,7 +11,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
 from datetime import datetime
-from psycopg2.extras import execute_values
+from psycopg2.extras import execute_values, Json
 from sentence_transformers import SentenceTransformer
 
 from weather_client import WeatherClient

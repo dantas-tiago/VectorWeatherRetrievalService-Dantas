@@ -64,7 +64,7 @@ echo ""
 # Initialize database
 echo "🗄️  Initializing Lakebase database..."
 echo ""
-python lakebase.py
+python init_db.py
 echo ""
 echo "✓ Database initialized"
 echo ""

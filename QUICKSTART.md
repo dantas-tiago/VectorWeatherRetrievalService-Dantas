@@ -98,7 +98,7 @@ uv pip install -r requirements.txt
 ### 4. Initialize Database
 
 ```bash
-python lakebase.py
+python init_db.py
 ```
 
 ### 5. Follow Steps 3-6 from Option 1 above
