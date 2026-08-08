@@ -393,7 +393,8 @@ curl -X POST http://localhost:5000/weather/search -d '{"query": "test", "top_k":
 ```
 VectorWeatherRetrievalService-Dantas/
 ├── app.py                                # Flask REST API
-├── lakebase.py                           # Database connection & DDL
+├── lakebase.py                           # Database connection helper
+├── init_db.py                            # Database initialization & DDL
 ├── weather_client.py                     # NWS API harvester
 ├── requirements.txt                      # Python dependencies
 ├── .env.example                          # Environment template

@@ -216,7 +216,7 @@ class WeatherClient:
                 'narrative_text': narrative_text,
                 'issued_at': self._parse_timestamp(data['properties'].get('updated')),
                 'effective_at': self._parse_timestamp(period.get('startTime')),
-                'payload': json.dumps(period)
+                'payload': period  # Raw dict - Json() wrapper applied in app.py
             })
         
         return documents
@@ -262,7 +262,7 @@ class WeatherClient:
                 'narrative_text': narrative_text,
                 'issued_at': self._parse_timestamp(data['properties'].get('updated')),
                 'effective_at': self._parse_timestamp(period.get('startTime')),
-                'payload': json.dumps(period)
+                'payload': period  # Raw dict - Json() wrapper applied in app.py
             })
         
         return documents

@@ -121,7 +121,9 @@ from sentence_transformers import SentenceTransformer
 
 ## 📊 Current Status
 
-✅ **100% Complete - Production Ready**
+✅ **Feature Complete - Functional Demo**
+
+*Note: This is an educational/academic project. See [Known Limitations](README_WEATHER.md#known-limitations--future-improvements) for production considerations.*
 
 | Component | Status |
 |-----------|--------|
